@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Waterfall Chart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Page title and short description -->
+    <header class="header">
+      <h1>Waterfall Chart</h1>
+      <p>
+        Shows how a starting balance changes through positive and negative items to reach a final balance.
+      </p>
+    </header>
+
+    <!-- Summary cards for the main chart totals -->
+    <section class="summary">
+      <div class="summary-box">
+        <span class="label">Starting Value</span>
+        <strong id="summaryStart">1,000</strong>
+      </div>
+      <div class="summary-box">
+        <span class="label">Total Increase</span>
+        <strong id="summaryIncrease" class="text-green">+800.5</strong>
+      </div>
+      <div class="summary-box">
+        <span class="label">Total Decrease</span>
+        <strong id="summaryDecrease" class="text-red">-450.75</strong>
+      </div>
+      <div class="summary-box">
+        <span class="label">Final Value</span>
+        <strong id="summaryFinal">1,349.75</strong>
+      </div>
+    </section>
+
+    <!-- Main workspace: chart on the left, data panel on the right -->
+    <main class="main-layout">
+      <!-- Waterfall chart panel and controls -->
+      <section class="panel chart-panel">
+        <div class="panel-top">
+          <h2>Chart</h2>
+          <div class="chart-controls">
+            <label class="checkbox-label">
+              <input type="checkbox" id="arcToggle" checked />
+              Show Arcs
+            </label>
+            <button type="button" id="resetBtn" class="btn btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <!-- Canvas where the waterfall chart is drawn -->
+        <div class="canvas-container" id="canvasContainer">
+          <canvas id="waterfallCanvas"></canvas>
+        </div>
+
+        <!-- Color legend and arc direction guide -->
+        <div class="legend">
+          <span><i class="swatch" style="background: #2563eb;"></i> Start</span>
+          <span><i class="swatch" style="background: #16a34a;"></i> Increase</span>
+          <span><i class="swatch" style="background: #dc2626;"></i> Decrease</span>
+          <span><i class="swatch" style="background: #1e293b;"></i> Final Total</span>
+          <span class="legend-note">Upward arc = increase, Downward arc = decrease</span>
+        </div>
+
+        <!-- Short formula explaining how the final balance is calculated -->
+        <p class="formula-note">
+          <strong>Final Balance = Starting Balance + Total Increase + Total Decrease</strong>
+          <span>(Total decrease is represented as a negative value.)</span>
+        </p>
+      </section>
+
+      <!-- Data panel organized into Starting Balance, Changes, and Final Balance -->
+      <aside class="panel data-panel">
+        <div class="panel-top">
+          <h2>Data Items</h2>
+        </div>
+
+        <!-- Starting Balance section (editable value and color) -->
+        <section class="fixed-item start-box">
+          <div class="fixed-header">
+            <strong>Starting Balance</strong>
+          </div>
+          <div class="fixed-controls">
+            <input type="number" id="startValueInput" value="1000" step="any" />
+            <input type="color" id="startColorInput" value="#2563eb" title="Starting bar color" />
+          </div>
+          <p class="error-text" id="startError" hidden></p>
+        </section>
+
+        <!-- Intermediate Changes section (editable rows populated by JavaScript) -->
+        <section class="changes-section">
+          <div class="changes-header">
+            <h3>Changes</h3>
+            <button type="button" id="addItemBtn" class="btn btn-primary">+ Add Item</button>
+          </div>
+          <div class="items-area">
+            <ul id="itemList" class="item-list"></ul>
+            <p id="emptyMessage" class="empty-message" hidden>
+              No items added. Click "+ Add Item" to add a change.
+            </p>
+          </div>
+        </section>
+
+        <!-- Final Balance section (automatically calculated equation) -->
+        <section class="fixed-item final-box">
+          <div class="fixed-header">
+            <strong>Final Balance</strong>
+          </div>
+          <div class="fixed-controls">
+            <div id="finalValueDisplay" class="final-display">1,000 + 800.5 - 450.75 = 1,349.75</div>
+            <input type="color" id="finalColorInput" value="#1e293b" title="Final bar color" />
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

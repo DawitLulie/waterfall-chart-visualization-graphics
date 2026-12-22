@@ -1,0 +1,401 @@
+/* Base page styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2937;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  margin-bottom: 18px;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 31px;
+  color: #0f172a;
+}
+
+.header p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Summary cards in a 4-column row */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.summary-box {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summary-box .label {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.summary-box strong {
+  font-size: 23px;
+  color: #111827;
+}
+
+.text-green {
+  color: #16a34a !important;
+}
+
+.text-red {
+  color: #dc2626 !important;
+}
+
+/* Two-column layout: flexible chart area and fixed-width data panel */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel-top h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* Chart controls, canvas area, legend, and formula note */
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.canvas-container {
+  width: 100%;
+  padding: 12px;
+}
+
+#waterfallCanvas {
+  display: block;
+  width: 100%;
+  height: 440px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+  padding: 13px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 14px;
+  color: #374151;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.legend-note {
+  color: #6b7280;
+  margin-left: auto;
+}
+
+.formula-note {
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid #e5e7eb;
+  background: #ffffff;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #374151;
+}
+
+.formula-note span {
+  color: #6b7280;
+  margin-left: 6px;
+}
+
+/* Buttons */
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #1f2937;
+  border-color: #9ca3af;
+}
+
+.btn-secondary:hover {
+  background: #f3f4f6;
+}
+
+/* Data panel sections: Starting Balance, Changes, and Final Balance */
+.fixed-item {
+  padding: 12px 14px;
+}
+
+.start-box {
+  background: #eff6ff;
+  border-bottom: 1px solid #dbeafe;
+}
+
+.final-box {
+  background: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+}
+
+.fixed-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.fixed-header strong {
+  flex: 1;
+}
+
+.fixed-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.fixed-controls input[type="number"],
+.final-display {
+  flex: 1;
+  padding: 7px 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  font-size: 15px;
+  background: #ffffff;
+}
+
+.final-display {
+  font-weight: bold;
+  background: #ffffff;
+  line-height: 1.35;
+}
+
+input[type="color"] {
+  width: 36px;
+  height: 36px;
+  padding: 1px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+/* Changes section */
+.changes-section {
+  background: #ffffff;
+}
+
+.changes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.changes-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #1f2937;
+}
+
+/* Editable rows */
+.items-area {
+  padding: 12px 14px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-row {
+  padding: 9px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  background: #f9fafb;
+}
+
+.item-row.invalid {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+/* Grid for each row: label, value, color picker, delete button */
+.item-controls {
+  display: grid;
+  grid-template-columns: 1fr 94px 36px 30px;
+  gap: 7px;
+  align-items: center;
+}
+
+.item-controls input[type="text"],
+.item-controls input[type="number"] {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.item-controls input[type="number"] {
+  text-align: right;
+}
+
+.delete-btn {
+  width: 30px;
+  height: 34px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #6b7280;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.error-text {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+.empty-message {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+/* Responsive layout adjustments */
+/* Stack the chart and data panel on medium screens */
+@media (max-width: 960px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .legend-note {
+    margin-left: 0;
+  }
+}
+
+/* Compact summary and chart height on tablets and phones */
+@media (max-width: 640px) {
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #waterfallCanvas {
+    height: 360px;
+  }
+
+  .formula-note span {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+  }
+}
+
+/* Single-column summary on very narrow screens */
+@media (max-width: 420px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 12px;
+  }
+}
