@@ -3,7 +3,6 @@ const ctx = canvas.getContext("2d");
 const canvasContainer = document.getElementById("canvasContainer");
 
 // References to page controls and summary/display elements updated by the script.
-const arcToggle = document.getElementById("arcToggle");
 const resetBtn = document.getElementById("resetBtn");
 const addItemBtn = document.getElementById("addItemBtn");
 
@@ -32,7 +31,6 @@ const ZERO_COLOR = "#64748b";
 let startValue = DEFAULT_START_VALUE;
 let startColor = DEFAULT_START_COLOR;
 let finalColor = DEFAULT_FINAL_COLOR;
-let showArcs = true;
 let nextId = 6;
 
 // Editable change items and the calculated bars passed to the canvas renderer.
@@ -90,7 +88,7 @@ function calculateValues() {
     // Clamp tiny floating-point leftovers (e.g., 0.3 - 0.1 - 0.2) to exact zero.
     if (Math.abs(runningTotal) < 1e-9) runningTotal = 0;
 
-    // Classify the change for label placement, arc direction, and summary totals.
+    // Classify the change for label placement and summary totals.
     let type = "zero";
     if (item.value > 0) {
       type = "increase";
@@ -221,9 +219,6 @@ function drawChart() {
   drawGridLines(scale, plotWidth, plotHeight);
   drawAxes(scale, plotWidth, plotHeight);
   drawConnectors(bars);
-  if (showArcs) {
-    drawArcs(bars, slotWidth - barWidth);
-  }
   drawBars(bars);
   drawLabels(bars, plotHeight, slotWidth);
 
@@ -288,53 +283,6 @@ function drawConnectors(bars) {
     ctx.moveTo(current.right, current.endY);
     ctx.lineTo(next.x, current.endY);
     ctx.stroke();
-  }
-
-  ctx.restore();
-}
-
-// Draw curved arc connectors between steps using ctx.arc().
-function drawArcs(bars, gapWidth) {
-  if (gapWidth < 12) return;
-
-  ctx.save();
-  ctx.lineCap = "round";
-
-  // Place each arc in the gap between consecutive bars so it avoids labels.
-  for (let i = 0; i < bars.length - 1; i++) {
-    const current = bars[i];
-    const next = bars[i + 1];
-    const midX = (current.right + next.x) / 2;
-    const y = current.endY;
-
-    // Keep arc radius proportional to the gap without crowding neighboring bars.
-    let radius = gapWidth * 0.38;
-    if (radius > 16) radius = 16;
-    if (radius < 5) radius = 5;
-
-    ctx.beginPath();
-    ctx.lineWidth = 2.5;
-
-    // Curve upward for increases, downward for decreases, and draw a circle for zero.
-    if (next.step.type === "increase") {
-      ctx.strokeStyle = next.step.color;
-      ctx.arc(midX, y, radius, Math.PI, 0, false);
-      ctx.stroke();
-    } else if (next.step.type === "decrease") {
-      ctx.strokeStyle = next.step.color;
-      ctx.arc(midX, y, radius, Math.PI, 0, true);
-      ctx.stroke();
-    } else if (next.step.type === "total") {
-      ctx.strokeStyle = next.step.color;
-      ctx.arc(midX, y, radius, Math.PI, 0, next.step.end < 0);
-      ctx.stroke();
-    } else {
-      ctx.strokeStyle = next.step.color;
-      ctx.fillStyle = "#ffffff";
-      ctx.arc(midX, y, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
   }
 
   ctx.restore();
@@ -566,17 +514,14 @@ function deleteItem(id) {
   updateChart();
 }
 
-// Restore default data, colors, arc toggle, and panel state without reloading.
+// Restore default data, colors, and panel state without reloading.
 function resetChart() {
-  // Restore default data values and arc visibility.
+  // Restore default data values.
   startValue = DEFAULT_START_VALUE;
   startColor = DEFAULT_START_COLOR;
   finalColor = DEFAULT_FINAL_COLOR;
   items = getDefaultItems();
   nextId = 6;
-
-  showArcs = true;
-  arcToggle.checked = true;
 
   // Sync panel inputs with restored values and clear any error message.
   startValueInput.value = startValue;
@@ -589,11 +534,6 @@ function resetChart() {
 }
 
 // Event listeners for top controls and fixed rows.
-arcToggle.addEventListener("change", function () {
-  showArcs = arcToggle.checked;
-  drawChart();
-});
-
 addItemBtn.addEventListener("click", addItem);
 resetBtn.addEventListener("click", resetChart);
 
